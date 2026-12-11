@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Loka — One window. Separate worlds.</title>
+    <meta
+      name="description"
+      content="Download Loka Browser for Linux (.deb, AppImage), macOS (.dmg), and Windows (.exe). Install Stable, Canary, or Dev side-by-side with automatic background updates."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0c0e14;
+        --surface: #141821;
+        --surface-2: #1b202c;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f3f5f8;
+        --text-2: #b4bccb;
+        --text-3: #7d8699;
+        --accent: #6366f1;
+        --accent-soft: rgba(99, 102, 241, 0.16);
+        --canary: #f59e0b;
+        --canary-soft: rgba(245, 158, 11, 0.16);
+        --stable: #22c55e;
+        --stable-soft: rgba(34, 197, 94, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background:
+          radial-gradient(900px 500px at 15% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+          radial-gradient(800px 450px at 85% 0%, rgba(245, 158, 11, 0.1), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 36px 24px 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 52px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 18px;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+      }
+
+      .brand-title {
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--text-3);
+      }
+
+      .nav-link {
+        color: var(--text-2);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        transition: border-color 150ms ease, color 150ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      .hero {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 44px;
+      }
+
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(99, 102, 241, 0.35);
+        color: #a5b4fc;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--text-2);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .os-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 22px;
+        font-size: 13px;
+        color: var(--text-3);
+      }
+
+      .os-chip {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .channels {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 36px;
+      }
+
+      @media (max-width: 900px) {
+        .channels {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .card:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        transform: translateY(-2px);
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .card-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .badge.prod {
+        background: var(--stable-soft);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.35);
+      }
+
+      .badge.canary {
+        background: var(--canary-soft);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+
+      .badge.daily {
+        background: var(--accent-soft);
+        color: #a5b4fc;
+        border: 1px solid rgba(99, 102, 241, 0.35);
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text-2);
+      }
+
+      .meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-3);
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--surface-2);
+      }
+
+      .meta-ver {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .dl-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .dl-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 13px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 150ms ease, border-color 150ms ease;
+      }
+
+      .dl-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .dl-btn.is-recommended {
+        background: var(--accent);
+        border-color: transparent;
+        color: #fff;
+      }
+
+      .dl-btn.is-recommended:hover {
+        background: #5558e8;
+      }
+
+      .dl-btn.is-canary.is-recommended {
+        background: #d97706;
+      }
+
+      .dl-btn.is-canary.is-recommended:hover {
+        background: #b45309;
+      }
+
+      .dl-btn.is-prod.is-recommended {
+        background: #16a34a;
+      }
+
+      .dl-btn.is-prod.is-recommended:hover {
+        background: #15803d;
+      }
+
+      .dl-sub {
+        font-size: 11px;
+        font-weight: 500;
+        opacity: 0.78;
+      }
+
+      .empty-state {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px dashed var(--border);
+        font-size: 12px;
+        color: var(--text-3);
+        text-align: center;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        padding-top: 12px;
+      }
+
+      @media (max-width: 760px) {
+        .features {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .feat {
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .feat strong {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .feat span {
+        font-size: 12px;
+        color: var(--text-3);
+        line-height: 1.5;
+      }
+
+      footer {
+        margin-top: 44px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-3);
+      }
+
+      footer a {
+        color: var(--text-2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#">
+          <div class="brand-mark">L</div>
+          <div>
+            <div class="brand-title">Loka Browser</div>
+            <div class="brand-sub">One window. Separate worlds.</div>
+          </div>
+        </a>
+        <a
+          class="nav-link"
+          href="https://github.com/FabioNgo/loka-releases/releases"
+          target="_blank"
+          rel="noopener"
+        >
+          All Releases ↗
+        </a>
+      </header>
+
+      <section class="hero">
+        <div class="hero-pill">Cross-platform · Isolated Worlds · Chrome-style Auto-Update</div>
+        <h1>Download Loka</h1>
+        <p>
+          Choose your release channel below. <strong>Stable</strong>, <strong>Canary</strong>, and
+          <strong>Dev (Daily)</strong> install side-by-side with separate profiles and update
+          automatically in the background.
+        </p>
+        <div class="os-banner">
+          <span>Detected platform:</span>
+          <span id="detected-os" class="os-chip">Detecting…</span>
+        </div>
+      </section>
+
+      <section class="channels" id="channels-grid">
+        <div class="card" data-channel="prod">
+          <div class="card-head">
+            <h2 class="card-title">Loka</h2>
+            <span class="badge prod">Stable</span>
+          </div>
+          <p class="card-desc">
+            Recommended for everyday work. Tested releases with automatic background updates.
+          </p>
+          <div class="meta-row">
+            <span class="meta-ver" id="ver-prod">Checking…</span>
+            <span id="date-prod">—</span>
+          </div>
+          <div class="dl-list" id="dl-prod">
+            <div class="empty-state">Loading installers…</div>
+          </div>
+        </div>
+
+        <div class="card" data-channel="canary">
+          <div class="card-head">
+            <h2 class="card-title">Loka Canary</h2>
+            <span class="badge canary">Canary</span>
+          </div>
+          <p class="card-desc">
+            Early preview builds before Stable. Installs separately with its own Worlds &amp;
+            sessions.
+          </p>
+          <div class="meta-row">
+            <span class="meta-ver" id="ver-canary">Checking…</span>
+            <span id="date-canary">—</span>
+          </div>
+          <div class="dl-list" id="dl-canary">
+            <div class="empty-state">Loading installers…</div>
+          </div>
+        </div>
+
+        <div class="card" data-channel="daily">
+          <div class="card-head">
+            <h2 class="card-title">Loka Daily</h2>
+            <span class="badge daily">Dev</span>
+          </div>
+          <p class="card-desc">
+            Nightly developer builds from main. Ideal for testing the latest features and fixes.
+          </p>
+          <div class="meta-row">
+            <span class="meta-ver" id="ver-daily">Checking…</span>
+            <span id="date-daily">—</span>
+          </div>
+          <div class="dl-list" id="dl-daily">
+            <div class="empty-state">Loading installers…</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feat">
+          <strong>Side-by-side channels</strong>
+          <span>Stable, Canary, and Dev each use an isolated app ID and userData directory.</span>
+        </div>
+        <div class="feat">
+          <strong>Silent background updates</strong>
+          <span>AppImage, macOS DMG/ZIP, and Windows NSIS update automatically like Chrome.</span>
+        </div>
+        <div class="feat">
+          <strong>Debian / Ubuntu (.deb)</strong>
+          <span>Install with <code>sudo apt install ./loka-*.deb</code> for native desktop integration.</span>
+        </div>
+      </section>
+
+      <footer>
+        Hosted via <a href="https://github.com/FabioNgo/loka-releases" target="_blank" rel="noopener">FabioNgo/loka-releases</a>
+      </footer>
+    </div>
+
+    <script>
+      const API_URL = 'https://api.github.com/repos/FabioNgo/loka-releases/releases';
+
+      function detectOS() {
+        const ua = navigator.userAgent.toLowerCase();
+        if (ua.includes('win')) return 'windows';
+        if (ua.includes('mac')) return 'mac';
+        if (ua.includes('linux')) return 'linux';
+        return 'unknown';
+      }
+
+      const os = detectOS();
+      const osLabels = {
+        linux: 'Linux',
+        mac: 'macOS',
+        windows: 'Windows',
+        unknown: 'Desktop',
+      };
+      document.getElementById('detected-os').textContent = osLabels[os];
+
+      function classifyAsset(name) {
+        if (name.endsWith('.deb')) {
+          return { os: 'linux', label: 'Linux (.deb)', sub: 'Debian / Ubuntu', order: 1 };
+        }
+        if (name.endsWith('.AppImage')) {
+          return { os: 'linux', label: 'Linux (AppImage)', sub: 'Auto-update enabled', order: 2 };
+        }
+        if (name.endsWith('.dmg')) {
+          return { os: 'mac', label: 'macOS (.dmg)', sub: 'Apple Silicon / Universal', order: 3 };
+        }
+        if (name.endsWith('.exe')) {
+          return { os: 'windows', label: 'Windows (.exe)', sub: 'NSIS Installer', order: 4 };
+        }
+        return null;
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '';
+        return (bytes / (1024 * 1024)).toFixed(0) + ' MB';
+      }
+
+      function extractVersion(assets, fallbackTag) {
+        for (const a of assets) {
+          const m = a.name.match(/(\d+\.\d+\.\d+(?:-(?:canary|daily)\.[A-Za-z0-9]+)?)/);
+          if (m) return 'v' + m[1];
+        }
+        return fallbackTag;
+      }
+
+      async function loadReleases() {
+        const channels = ['prod', 'canary', 'daily'];
+        try {
+          const res = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const releases = await res.json();
+
+          for (const ch of channels) {
+            const tag = ch + '-latest';
+            const rel = releases.find((r) => r.tag_name === tag);
+            const verEl = document.getElementById('ver-' + ch);
+            const dateEl = document.getElementById('date-' + ch);
+            const listEl = document.getElementById('dl-' + ch);
+
+            if (!rel || !rel.assets || rel.assets.length === 0) {
+              verEl.textContent = 'Not published yet';
+              dateEl.textContent = '—';
+              listEl.innerHTML = '<div class="empty-state">No builds published for this channel yet.</div>';
+              continue;
+            }
+
+            verEl.textContent = extractVersion(rel.assets, tag);
+            const updatedAt = new Date(rel.published_at || rel.created_at);
+            dateEl.textContent = updatedAt.toLocaleDateString(undefined, {
+              month: 'short',
+              day: 'numeric',
+            });
+
+            const items = rel.assets
+              .map((a) => {
+                const info = classifyAsset(a.name);
+                return info ? { asset: a, info } : null;
+              })
+              .filter(Boolean)
+              .sort((a, b) => {
+                const aMatch = a.info.os === os ? 0 : 1;
+                const bMatch = b.info.os === os ? 0 : 1;
+                if (aMatch !== bMatch) return aMatch - bMatch;
+                return a.info.order - b.info.order;
+              });
+
+            if (items.length === 0) {
+              listEl.innerHTML = '<div class="empty-state">No installer files found.</div>';
+              continue;
+            }
+
+            listEl.innerHTML = items
+              .map(({ asset, info }, idx) => {
+                const isRec = idx === 0 && info.os === os;
+                return `<a class="dl-btn is-${ch} ${isRec ? 'is-recommended' : ''}" href="${asset.browser_download_url}">
+                  <span>${info.label}</span>
+                  <span class="dl-sub">${formatBytes(asset.size)} · ${info.sub}</span>
+                </a>`;
+              })
+              .join('');
+          }
+        } catch (err) {
+          for (const ch of channels) {
+            document.getElementById('ver-' + ch).textContent = 'Unavailable';
+            document.getElementById('dl-' + ch).innerHTML =
+              `<a class="dl-btn" href="https://github.com/FabioNgo/loka-releases/releases/tag/${ch}-latest" target="_blank" rel="noopener">
+                <span>Open GitHub Release</span><span class="dl-sub">↗</span>
+              </a>`;
+          }
+        }
+      }
+
+      loadReleases();
+    </script>
+  </body>
+</html>
