@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Download Loka — One window. Separate worlds.</title>
+    <title>Loka — One window. Separate worlds.</title>
     <meta
       name="description"
-      content="Download Loka Browser for Linux (.deb, AppImage), macOS (.dmg), and Windows (.exe). Install Stable, Canary, or Dev side-by-side with automatic background updates."
+      id="meta-description"
+      content="Loka is a calm browser that keeps your work, personal, and client accounts neatly separated inside one clean window—with a helpful built-in AI assistant."
     />
     <link
       rel="icon"
@@ -19,31 +20,140 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var qTheme = params.get('theme');
+          var savedTheme = window.localStorage.getItem('loka-download-theme');
+          var sysLight =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme =
+            qTheme === 'light' || qTheme === 'dark'
+              ? qTheme
+              : savedTheme === 'light' || savedTheme === 'dark'
+                ? savedTheme
+                : sysLight
+                  ? 'light'
+                  : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+
+          var qLang = params.get('lang');
+          var savedLang = window.localStorage.getItem('loka-download-lang');
+          var navVi = (navigator.language || '').toLowerCase().indexOf('vi') === 0;
+          var lang =
+            qLang === 'vi' || qLang === 'en'
+              ? qLang
+              : savedLang === 'vi' || savedLang === 'en'
+                ? savedLang
+                : navVi
+                  ? 'vi'
+                  : 'en';
+          document.documentElement.setAttribute('lang', lang);
+        } catch (_) {}
+      })();
+    </script>
     <style>
-      :root {
+      :root,
+      [data-theme='dark'] {
+        color-scheme: dark;
         --ws-accent: #7c8cf8;
-        --ws-ambient-1: color-mix(in srgb, var(--ws-accent) 12%, transparent);
+        --ws-ambient-1: color-mix(in srgb, var(--ws-accent) 13%, transparent);
         --ws-ambient-2: color-mix(in srgb, #34c789 8%, transparent);
         --ambient: #111215;
         --canvas: #17191e;
         --canvas-2: #1d2027;
         --glass: rgba(255, 255, 255, 0.045);
         --glass-hover: rgba(255, 255, 255, 0.08);
+        --glass-strong: rgba(255, 255, 255, 0.12);
         --line: rgba(255, 255, 255, 0.075);
         --line-strong: rgba(255, 255, 255, 0.14);
         --specular: inset 0 1px 0 rgba(255, 255, 255, 0.055);
         --shadow: 0 12px 36px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.25);
+        --shadow-float: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line-strong);
+        --logo-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line-strong);
+        --seg-active-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
         --text: #eceef2;
         --text-2: #9aa1ae;
         --text-3: #636a78;
         --green: #34c789;
         --amber: #e6a94e;
         --indigo: #7c8cf8;
+        --rose: #e06c75;
+        --hero-pill-bg: color-mix(in srgb, var(--ws-accent) 14%, transparent);
+        --hero-pill-border: color-mix(in srgb, var(--ws-accent) 34%, transparent);
+        --hero-pill-ink: color-mix(in srgb, var(--ws-accent) 88%, var(--text));
+        --cta-bg: #7c8cf8;
+        --cta-bg-hover: #8d9bfa;
+        --cta-fg: #ffffff;
+        --btn-prod-bg: color-mix(in srgb, #34c789 88%, #000);
+        --btn-prod-bg-hover: #34c789;
+        --btn-prod-border: color-mix(in srgb, #34c789 60%, transparent);
+        --btn-prod-fg: #0b1410;
+        --btn-canary-bg: color-mix(in srgb, #e6a94e 92%, #000);
+        --btn-canary-bg-hover: #e6a94e;
+        --btn-canary-border: color-mix(in srgb, #e6a94e 60%, transparent);
+        --btn-canary-fg: #111215;
+        --btn-daily-bg: color-mix(in srgb, #7c8cf8 88%, #000);
+        --btn-daily-bg-hover: #7c8cf8;
+        --btn-daily-border: color-mix(in srgb, #7c8cf8 60%, transparent);
+        --btn-daily-fg: #ffffff;
+        --nav-blur: rgba(17, 18, 21, 0.78);
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-theme='light'] {
+        color-scheme: light;
+        --ws-accent: #4f5fe8;
+        --ws-ambient-1: color-mix(in srgb, var(--ws-accent) 13%, transparent);
+        --ws-ambient-2: color-mix(in srgb, #16a34a 8%, transparent);
+        --ambient: #ebe9e3;
+        --canvas: #ffffff;
+        --canvas-2: #f7f6f2;
+        --glass: rgba(27, 29, 34, 0.045);
+        --glass-hover: rgba(27, 29, 34, 0.08);
+        --glass-strong: rgba(27, 29, 34, 0.12);
+        --line: rgba(27, 29, 34, 0.085);
+        --line-strong: rgba(27, 29, 34, 0.16);
+        --specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        --shadow: 0 8px 30px rgba(20, 22, 28, 0.07), 0 1px 3px rgba(20, 22, 28, 0.04);
+        --shadow-float: 0 24px 56px rgba(20, 22, 28, 0.14), 0 0 0 1px var(--line-strong);
+        --logo-shadow: 0 6px 18px rgba(20, 22, 28, 0.14), 0 0 0 1px var(--line-strong);
+        --seg-active-shadow: 0 1px 3px rgba(20, 22, 28, 0.08);
+        --text: #1b1d22;
+        --text-2: #565d6a;
+        --text-3: #868d9a;
+        --green: #16a34a;
+        --amber: #c27803;
+        --indigo: #4f5fe8;
+        --rose: #dc2626;
+        --hero-pill-bg: color-mix(in srgb, var(--indigo) 10%, var(--canvas));
+        --hero-pill-border: color-mix(in srgb, var(--indigo) 26%, transparent);
+        --hero-pill-ink: color-mix(in srgb, var(--indigo) 78%, var(--text));
+        --cta-bg: #4f5fe8;
+        --cta-bg-hover: #4353db;
+        --cta-fg: #ffffff;
+        --btn-prod-bg: #15803d;
+        --btn-prod-bg-hover: #16a34a;
+        --btn-prod-border: color-mix(in srgb, #15803d 75%, transparent);
+        --btn-prod-fg: #ffffff;
+        --btn-canary-bg: #f59e0b;
+        --btn-canary-bg-hover: #fbbf24;
+        --btn-canary-border: rgba(180, 83, 9, 0.36);
+        --btn-canary-fg: #1b1d22;
+        --btn-daily-bg: #4f5fe8;
+        --btn-daily-bg-hover: #5b6cf2;
+        --btn-daily-border: color-mix(in srgb, #4f5fe8 75%, transparent);
+        --btn-daily-fg: #ffffff;
+        --nav-blur: rgba(235, 233, 227, 0.8);
       }
 
       * {
         box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
@@ -51,58 +161,167 @@
         min-height: 100vh;
         font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background:
-          radial-gradient(ellipse 65% 55% at 10% 0%, var(--ws-ambient-1), transparent 70%),
-          radial-gradient(ellipse 55% 45% at 90% 100%, var(--ws-ambient-2), transparent 70%),
+          radial-gradient(ellipse 65% 42% at 12% 0%, var(--ws-ambient-1), transparent 70%),
+          radial-gradient(ellipse 55% 40% at 92% 95%, var(--ws-ambient-2), transparent 70%),
           var(--ambient);
         color: var(--text);
         -webkit-font-smoothing: antialiased;
+        transition: background-color 240ms var(--ease), color 180ms var(--ease);
+      }
+
+      a {
+        color: inherit;
       }
 
       .wrap {
-        max-width: 1060px;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 32px 24px 64px;
+        padding: 20px 24px 72px;
       }
 
-      header {
+      /* ============ TOP NAV ============ */
+      .topbar {
+        position: sticky;
+        top: 12px;
+        z-index: 40;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 14px;
         margin-bottom: 52px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--nav-blur);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: var(--shadow), var(--specular);
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
         text-decoration: none;
-        color: inherit;
       }
 
       .brand-logo {
         display: inline-flex;
-        border-radius: 11px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line-strong);
+        border-radius: 10px;
+        box-shadow: var(--logo-shadow);
       }
 
       .brand-title {
         font-weight: 700;
-        font-size: 17px;
+        font-size: 16px;
         letter-spacing: -0.02em;
+        line-height: 1.15;
       }
 
       .brand-sub {
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--text-3);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav-item {
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--text-2);
+        padding: 6px 11px;
+        border-radius: 99px;
+        transition: color 150ms var(--ease), background-color 150ms var(--ease);
+      }
+
+      .nav-item:hover {
+        color: var(--text);
+        background: var(--glass-hover);
+      }
+
+      @media (max-width: 860px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .seg-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--glass);
+        box-shadow: var(--specular);
+      }
+
+      .seg-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 99px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-2);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          color 150ms var(--ease),
+          background-color 150ms var(--ease),
+          border-color 150ms var(--ease),
+          box-shadow 150ms var(--ease);
+      }
+
+      .seg-btn:hover {
+        color: var(--text);
+      }
+
+      .seg-btn:focus-visible,
+      .nav-link:focus-visible,
+      .nav-item:focus-visible,
+      .cta-primary:focus-visible,
+      .cta-secondary:focus-visible,
+      .dl-btn:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--ws-accent);
+        outline-offset: 2px;
+      }
+
+      .seg-btn[aria-pressed='true'] {
+        background: var(--canvas);
+        color: var(--text);
+        border-color: var(--line-strong);
+        box-shadow: var(--seg-active-shadow);
+      }
+
+      .seg-btn svg {
+        flex-shrink: 0;
       }
 
       .nav-link {
         color: var(--text-2);
         text-decoration: none;
-        font-size: 12.5px;
-        font-weight: 500;
-        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 12px;
         border-radius: 99px;
         border: 1px solid var(--line);
         background: var(--glass);
@@ -116,46 +335,97 @@
         border-color: var(--line-strong);
       }
 
+      /* ============ HERO ============ */
       .hero {
         text-align: center;
-        max-width: 700px;
-        margin: 0 auto 44px;
-      }
-
-      .hero-emblem {
-        display: inline-flex;
-        position: relative;
-        margin-bottom: 18px;
-        border-radius: 18px;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line-strong);
+        max-width: 780px;
+        margin: 0 auto 38px;
       }
 
       .hero-pill {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 5px 12px;
+        padding: 5px 13px;
         border-radius: 99px;
-        background: color-mix(in srgb, var(--ws-accent) 14%, transparent);
-        border: 1px solid color-mix(in srgb, var(--ws-accent) 34%, transparent);
-        color: color-mix(in srgb, var(--ws-accent) 88%, var(--text));
+        background: var(--hero-pill-bg);
+        border: 1px solid var(--hero-pill-border);
+        color: var(--hero-pill-ink);
         font-size: 11.5px;
         font-weight: 600;
-        margin-bottom: 16px;
+        margin-bottom: 18px;
+      }
+
+      .hero-pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 24%, transparent);
       }
 
       h1 {
-        margin: 0 0 12px;
-        font-size: clamp(32px, 5vw, 46px);
-        line-height: 1.12;
-        letter-spacing: -0.03em;
+        margin: 0 0 14px;
+        font-size: clamp(34px, 5.2vw, 52px);
+        line-height: 1.09;
+        letter-spacing: -0.035em;
       }
 
       .hero p {
-        margin: 0;
+        margin: 0 auto;
+        max-width: 650px;
         color: var(--text-2);
-        font-size: 15px;
+        font-size: 15.5px;
         line-height: 1.65;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .cta-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 12px;
+        background: var(--cta-bg);
+        color: var(--cta-fg);
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px color-mix(in srgb, var(--ws-accent) 30%, transparent), var(--specular);
+        transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+      }
+
+      .cta-primary:hover {
+        background: var(--cta-bg-hover);
+        transform: translateY(-1px);
+      }
+
+      .cta-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--line-strong);
+        background: var(--canvas);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 600;
+        box-shadow: var(--specular);
+        transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+      }
+
+      .cta-secondary:hover {
+        background: var(--canvas-2);
       }
 
       .os-banner {
@@ -164,13 +434,13 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        margin-top: 20px;
-        font-size: 12.5px;
+        margin-top: 18px;
+        font-size: 12px;
         color: var(--text-3);
       }
 
       .os-chip {
-        padding: 4px 11px;
+        padding: 3px 10px;
         border-radius: 99px;
         background: var(--canvas-2);
         border: 1px solid var(--line-strong);
@@ -178,11 +448,485 @@
         font-weight: 600;
       }
 
+      /* ============ INTERACTIVE BROWSER PREVIEW ============ */
+      .preview-shell {
+        margin: 0 auto 68px;
+        border-radius: 20px;
+        padding: 12px;
+        border: 1px solid var(--line-strong);
+        background:
+          radial-gradient(ellipse 60% 50% at 0% 0%, color-mix(in srgb, var(--ws-accent) 16%, transparent), transparent 70%),
+          var(--canvas);
+        box-shadow: var(--shadow-float);
+        transition: background 260ms var(--ease);
+      }
+
+      .preview-window {
+        display: grid;
+        grid-template-columns: 54px 230px minmax(0, 1fr);
+        gap: 10px;
+        min-height: 350px;
+      }
+
+      @media (max-width: 820px) {
+        .preview-window {
+          grid-template-columns: 50px minmax(0, 1fr);
+        }
+        .preview-tabs {
+          display: none;
+        }
+      }
+
+      .preview-rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 4px;
+        border-radius: 13px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+      }
+
+      .rail-orb {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        border: 1px solid transparent;
+        background: var(--canvas-2);
+        color: var(--text-2);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        transition: all 160ms var(--ease);
+      }
+
+      .rail-orb:hover {
+        color: var(--text);
+        border-color: var(--line-strong);
+      }
+
+      .rail-orb.is-active {
+        color: var(--orb-c);
+        background: color-mix(in srgb, var(--orb-c) 16%, var(--canvas));
+        border-color: color-mix(in srgb, var(--orb-c) 45%, var(--line));
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--orb-c) 20%, transparent);
+      }
+
+      .rail-orb.is-active::before {
+        content: '';
+        position: absolute;
+        left: -8px;
+        width: 3px;
+        height: 16px;
+        border-radius: 99px;
+        background: var(--orb-c);
+      }
+
+      .preview-tabs {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 13px;
+        background: var(--canvas-2);
+        border: 1px solid var(--line);
+      }
+
+      .ptabs-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .ptabs-badge {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: color-mix(in srgb, var(--ws-accent) 16%, transparent);
+        color: var(--ws-accent);
+      }
+
+      .ptabs-pins {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .ptabs-pin {
+        padding: 7px 6px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--text-2);
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .ptabs-group {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-3);
+        margin-top: 4px;
+      }
+
+      .ptab-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 9px;
+        border-radius: 8px;
+        font-size: 11.5px;
+        color: var(--text-2);
+        border: 1px solid transparent;
+      }
+
+      .ptab-item.is-active {
+        background: var(--canvas);
+        color: var(--text);
+        border-color: var(--line-strong);
+        font-weight: 600;
+      }
+
+      .ptab-item.is-sleep {
+        opacity: 0.62;
+      }
+
+      .ptab-tag {
+        font-size: 10px;
+        color: var(--text-3);
+      }
+
+      .preview-canvas {
+        display: flex;
+        flex-direction: column;
+        border-radius: 13px;
+        background: var(--canvas-2);
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .pcanvas-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        background: var(--canvas);
+      }
+
+      .pcanvas-url {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: var(--canvas-2);
+        border: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--text-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pcanvas-lock {
+        color: var(--green);
+        font-weight: 700;
+        font-size: 11px;
+      }
+
+      .pcanvas-body {
+        flex: 1;
+        padding: 18px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 235px;
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      @media (max-width: 680px) {
+        .pcanvas-body {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .pcanvas-page {
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pcanvas-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ws-accent);
+      }
+
+      .pcanvas-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 4px 0 6px;
+      }
+
+      .pcanvas-copy {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--text-2);
+        margin: 0;
+      }
+
+      .pcanvas-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .pcanvas-chip {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 99px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        color: var(--text-2);
+      }
+
+      .pcanvas-side {
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        padding: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .pside-title {
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .pside-step {
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: var(--text-2);
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--canvas-2);
+        border: 1px solid var(--line);
+      }
+
+      .pside-gate {
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid color-mix(in srgb, var(--amber) 36%, var(--line));
+        background: color-mix(in srgb, var(--amber) 10%, var(--canvas));
+        font-size: 11px;
+        line-height: 1.45;
+        color: var(--text);
+      }
+
+      .preview-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 6px 2px;
+        font-size: 11.5px;
+        color: var(--text-3);
+      }
+
+      /* ============ SECTIONS ============ */
+      .section {
+        margin-bottom: 64px;
+      }
+
+      .section-head {
+        text-align: center;
+        max-width: 660px;
+        margin: 0 auto 28px;
+      }
+
+      .section-eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ws-accent);
+        margin-bottom: 8px;
+      }
+
+      .section-head h2 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 3.2vw, 32px);
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+      }
+
+      .section-head p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-2);
+      }
+
+      /* ============ AUDIENCE GRID ============ */
+      .audience-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (max-width: 980px) {
+        .audience-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 580px) {
+        .audience-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .aud-card {
+        background: var(--canvas);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 18px;
+        box-shadow: var(--shadow), var(--specular);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .aud-tag {
+        align-self: flex-start;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 99px;
+        background: var(--hero-pill-bg);
+        color: var(--hero-pill-ink);
+        border: 1px solid var(--hero-pill-border);
+      }
+
+      .aud-card h3 {
+        margin: 2px 0 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .aud-card p {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--text-2);
+      }
+
+      /* ============ BENTO FEATURES ============ */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .bento {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .bento {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .bento-card {
+        background: var(--canvas);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: var(--shadow), var(--specular);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bento-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--hero-pill-bg);
+        border: 1px solid var(--hero-pill-border);
+        color: var(--ws-accent);
+      }
+
+      .bento-card h3 {
+        margin: 2px 0 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .bento-card p {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--text-2);
+      }
+
+      .bento-note {
+        margin-top: auto;
+        padding-top: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-3);
+      }
+
+      /* ============ DOWNLOAD CHANNELS ============ */
+      .os-filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
       .channels {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
-        margin-bottom: 28px;
+        margin-bottom: 20px;
       }
 
       @media (max-width: 900px) {
@@ -200,7 +944,11 @@
         display: flex;
         flex-direction: column;
         gap: 14px;
-        transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+        transition:
+          background-color 220ms var(--ease),
+          border-color 180ms var(--ease),
+          box-shadow 220ms var(--ease),
+          transform 180ms var(--ease);
       }
 
       .card:hover {
@@ -242,12 +990,12 @@
       }
 
       .logo-badge.canary {
-        background: var(--amber);
+        background: #e6a94e;
         color: #111215;
       }
 
       .logo-badge.daily {
-        background: var(--indigo);
+        background: #6b7cf6;
         color: #ffffff;
       }
 
@@ -267,21 +1015,21 @@
       }
 
       .badge.prod {
-        background: color-mix(in srgb, var(--green) 15%, transparent);
+        background: color-mix(in srgb, var(--green) 14%, transparent);
         color: var(--green);
-        border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+        border: 1px solid color-mix(in srgb, var(--green) 34%, transparent);
       }
 
       .badge.canary {
-        background: color-mix(in srgb, var(--amber) 15%, transparent);
+        background: color-mix(in srgb, var(--amber) 14%, transparent);
         color: var(--amber);
-        border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+        border: 1px solid color-mix(in srgb, var(--amber) 34%, transparent);
       }
 
       .badge.daily {
-        background: color-mix(in srgb, var(--indigo) 15%, transparent);
+        background: color-mix(in srgb, var(--indigo) 14%, transparent);
         color: var(--indigo);
-        border: 1px solid color-mix(in srgb, var(--indigo) 35%, transparent);
+        border: 1px solid color-mix(in srgb, var(--indigo) 34%, transparent);
       }
 
       .card-desc {
@@ -337,39 +1085,39 @@
       }
 
       .dl-btn.is-recommended {
-        background: color-mix(in srgb, var(--indigo) 88%, #000);
-        border-color: color-mix(in srgb, var(--indigo) 60%, transparent);
-        color: #ffffff;
+        background: var(--btn-daily-bg);
+        border-color: var(--btn-daily-border);
+        color: var(--btn-daily-fg);
       }
 
       .dl-btn.is-recommended:hover {
-        background: var(--indigo);
+        background: var(--btn-daily-bg-hover);
       }
 
       .dl-btn.is-canary.is-recommended {
-        background: color-mix(in srgb, var(--amber) 92%, #000);
-        border-color: color-mix(in srgb, var(--amber) 60%, transparent);
-        color: #111215;
+        background: var(--btn-canary-bg);
+        border-color: var(--btn-canary-border);
+        color: var(--btn-canary-fg);
       }
 
       .dl-btn.is-canary.is-recommended:hover {
-        background: var(--amber);
+        background: var(--btn-canary-bg-hover);
       }
 
       .dl-btn.is-prod.is-recommended {
-        background: color-mix(in srgb, var(--green) 88%, #000);
-        border-color: color-mix(in srgb, var(--green) 60%, transparent);
-        color: #0b1410;
+        background: var(--btn-prod-bg);
+        border-color: var(--btn-prod-border);
+        color: var(--btn-prod-fg);
       }
 
       .dl-btn.is-prod.is-recommended:hover {
-        background: var(--green);
+        background: var(--btn-prod-bg-hover);
       }
 
       .dl-sub {
         font-size: 11px;
         font-weight: 500;
-        opacity: 0.78;
+        opacity: 0.82;
       }
 
       .empty-state {
@@ -413,33 +1161,105 @@
         line-height: 1.5;
       }
 
-      .feat code {
-        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-        font-size: 11px;
-        padding: 1px 5px;
-        border-radius: 5px;
-        background: var(--canvas-2);
-        border: 1px solid var(--line);
+      /* ============ FAQ ============ */
+      .faq-list {
+        max-width: 780px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
+      .faq-item {
+        background: var(--canvas);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--specular);
+        overflow: hidden;
+      }
+
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 15px 18px;
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-chevron {
+        color: var(--text-3);
+        transition: transform 160ms var(--ease);
+        flex-shrink: 0;
+      }
+
+      .faq-item[open] .faq-chevron {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        padding: 0 18px 16px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text-2);
+      }
+
+      /* ============ FOOTER ============ */
       footer {
-        margin-top: 40px;
-        text-align: center;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
         font-size: 12px;
         color: var(--text-3);
       }
 
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
       footer a {
         color: var(--text-2);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: var(--text);
+        text-decoration: underline;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
-      <header>
+      <header class="topbar">
         <a class="brand" href="#">
           <span class="brand-logo" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" fill="none">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" fill="none">
               <defs>
                 <mask id="loka-zen-hdr">
                   <rect width="64" height="64" fill="black" />
@@ -455,182 +1275,919 @@
           </span>
           <div>
             <div class="brand-title">Loka</div>
-            <div class="brand-sub">One window. Separate worlds.</div>
+            <div class="brand-sub" data-i18n="brandSub">One window. Separate worlds.</div>
           </div>
         </a>
-        <a
-          class="nav-link"
-          href="https://github.com/FabioNgo/loka-releases/releases"
-          target="_blank"
-          rel="noopener"
-        >
-          All Releases ↗
-        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-item" href="#audience" data-i18n="navAudience">Who it's for</a>
+          <a class="nav-item" href="#features" data-i18n="navFeatures">Features</a>
+          <a class="nav-item" href="#download" data-i18n="navDownload">Download</a>
+          <a class="nav-item" href="#faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="seg-control" id="lang-switcher" role="group" aria-label="Language">
+            <button type="button" class="seg-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="seg-btn" data-lang="vi" aria-pressed="false">VI</button>
+          </div>
+
+          <div class="seg-control" id="theme-switcher" role="group" aria-label="Color theme">
+            <button type="button" class="seg-btn" data-set-theme="light" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <span data-i18n="themeLight">Light</span>
+            </button>
+            <button type="button" class="seg-btn" data-set-theme="dark" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <span data-i18n="themeDark">Dark</span>
+            </button>
+          </div>
+
+          <a
+            class="nav-link"
+            href="https://github.com/FabioNgo/loka-releases/releases"
+            target="_blank"
+            rel="noopener"
+            data-i18n="allReleases"
+          >
+            All Releases ↗
+          </a>
+        </div>
       </header>
 
       <section class="hero">
-        <div class="hero-emblem" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-            <defs>
-              <mask id="loka-zen-hero">
-                <rect width="64" height="64" fill="black" />
-                <circle cx="32" cy="32" r="20.5" fill="white" />
-                <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
-                <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
-                <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
-              </mask>
-            </defs>
-            <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
-            <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-hero)" />
-          </svg>
-        </div>
         <div>
-          <span class="hero-pill">Calm Precision · Isolated Worlds · Chrome-style Auto-Update</span>
+          <span class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span data-i18n="heroPill">Calm Design · Separate Spaces · Helpful AI</span>
+          </span>
         </div>
-        <h1>Download Loka</h1>
-        <p>
-          One calm window for every isolated work identity. Install <strong>Stable</strong>,
-          <strong>Canary</strong>, and <strong>Dev (Daily)</strong> side-by-side with separate
-          profiles and silent background updates.
+        <h1 data-i18n="heroTitle">One window. Separate worlds.</h1>
+        <p data-i18n-html="heroDesc">
+          A calm, modern browser for anyone balancing work, clients, and personal life. Keep every
+          account and project in its own private <strong>World</strong>—neatly organized inside a
+          single window.
         </p>
+
+        <div class="hero-cta">
+          <a class="cta-primary" href="#download" id="hero-primary-cta" data-i18n="heroCtaPrimary">
+            Download Loka
+          </a>
+          <a class="cta-secondary" href="#features" data-i18n="heroCtaSecondary">
+            See how it works
+          </a>
+        </div>
+
         <div class="os-banner">
-          <span>Detected platform:</span>
+          <span data-i18n="detectedPlatform">Your device:</span>
           <span id="detected-os" class="os-chip">Detecting…</span>
+          <span data-i18n="osBannerPlatforms">· Available for Windows, macOS, and Linux</span>
         </div>
       </section>
 
-      <section class="channels" id="channels-grid">
-        <div class="card" data-channel="prod">
-          <div class="card-head">
-            <div class="card-brand">
-              <span class="card-logo-wrap" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none">
-                  <defs>
-                    <mask id="loka-zen-prod">
-                      <rect width="64" height="64" fill="black" />
-                      <circle cx="32" cy="32" r="20.5" fill="white" />
-                      <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
-                      <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
-                      <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
-                    </mask>
-                  </defs>
-                  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
-                  <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-prod)" />
-                </svg>
-              </span>
-              <h2 class="card-title">Loka</h2>
+      <!-- Interactive Live Preview -->
+      <section class="preview-shell" aria-label="Interactive Loka Preview">
+        <div class="preview-window">
+          <aside class="preview-rail" id="preview-rail" aria-label="Worlds">
+            <button type="button" class="rail-orb is-active" data-world="client" style="--orb-c: #7c8cf8" title="Client">C</button>
+            <button type="button" class="rail-orb" data-world="work" style="--orb-c: #34c789" title="Company">W</button>
+            <button type="button" class="rail-orb" data-world="personal" style="--orb-c: #e6a94e" title="Personal">P</button>
+          </aside>
+
+          <aside class="preview-tabs">
+            <div class="ptabs-head">
+              <span id="pv-world-name">Client · Acme</span>
+              <span class="ptabs-badge" id="pv-world-badge">Private</span>
             </div>
-            <span class="badge prod">Stable</span>
+            <div class="ptabs-pins" id="pv-pins"></div>
+            <div class="ptabs-group" data-i18n="pvToday">Today</div>
+            <div id="pv-tabs-active"></div>
+            <div class="ptabs-group" data-i18n="pvSleeping">Resting tabs</div>
+            <div id="pv-tabs-sleep"></div>
+          </aside>
+
+          <div class="preview-canvas">
+            <div class="pcanvas-bar">
+              <div class="pcanvas-url">
+                <span class="pcanvas-lock" data-i18n="pvSecure">Secure</span>
+                <span id="pv-url">https://mail.acme-client.com</span>
+              </div>
+              <div class="seg-control" role="group" aria-label="Preview mode">
+                <button type="button" class="seg-btn" data-pv-mode="browser" aria-pressed="true" data-i18n="pvModeBrowser">Browse</button>
+                <button type="button" class="seg-btn" data-pv-mode="agent" aria-pressed="false" data-i18n="pvModeAgent">AI Helper</button>
+              </div>
+            </div>
+
+            <div class="pcanvas-body">
+              <div class="pcanvas-page">
+                <div>
+                  <div class="pcanvas-kicker" id="pv-kicker">Client Space · Separate Logins</div>
+                  <h3 class="pcanvas-title" id="pv-page-title">Acme Project Hub</h3>
+                  <p class="pcanvas-copy" id="pv-page-copy">
+                    Your logins, saved pages, and browsing history stay inside this World—completely separate from your personal or company accounts.
+                  </p>
+                </div>
+                <div class="pcanvas-meta" id="pv-chips"></div>
+              </div>
+
+              <div class="pcanvas-side">
+                <div>
+                  <div class="pside-title">
+                    <span id="pv-side-title">AI Assistant</span>
+                    <span class="ptabs-badge" id="pv-side-badge">Private</span>
+                  </div>
+                </div>
+                <div class="pside-step" id="pv-side-step"></div>
+                <div class="pside-gate" id="pv-side-gate"></div>
+              </div>
+            </div>
           </div>
-          <p class="card-desc">
-            Recommended for everyday work. Tested releases with automatic background updates.
+        </div>
+        <div class="preview-caption">
+          <span data-i18n="pvHint">Try it: click C / W / P on the left bar or switch between Browse and AI Helper.</span>
+          <span data-i18n="pvShortcut">Everything stays in one clean window</span>
+        </div>
+      </section>
+
+      <!-- Target Audience -->
+      <section class="section" id="audience">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="audEyebrow">Made for you</span>
+          <h2 data-i18n="audTitle">Built for people who juggle multiple roles</h2>
+          <p data-i18n="audSub">
+            No more opening five messy browser windows or accidentally signing into the wrong account. Give each part of your day its own calm space.
           </p>
-          <div class="meta-row">
-            <span class="meta-ver" id="ver-prod">Checking…</span>
-            <span id="date-prod">—</span>
-          </div>
-          <div class="dl-list" id="dl-prod">
-            <div class="empty-state">Loading installers…</div>
+        </div>
+
+        <div class="audience-grid">
+          <article class="aud-card">
+            <span class="aud-tag" data-i18n="aud1Tag">Freelancers &amp; Consultants</span>
+            <h3 data-i18n="aud1Title">One space per client</h3>
+            <p data-i18n="aud1Desc">
+              Keep each client's email, chat, and documents neatly separated—never mix up accounts or send a message from the wrong profile.
+            </p>
+          </article>
+
+          <article class="aud-card">
+            <span class="aud-tag" data-i18n="aud2Tag">Office &amp; Remote Teams</span>
+            <h3 data-i18n="aud2Title">Work &amp; personal side-by-side</h3>
+            <p data-i18n="aud2Desc">
+              Stay signed in to your company email, shared drives, and personal accounts at the same time—just one click to switch.
+            </p>
+          </article>
+
+          <article class="aud-card">
+            <span class="aud-tag" data-i18n="aud3Tag">Founders &amp; Managers</span>
+            <h3 data-i18n="aud3Title">Calm focus without clutter</h3>
+            <p data-i18n="aud3Desc">
+              Move smoothly between operations, finance, and daily reading while unused tabs rest quietly to keep your computer fast.
+            </p>
+          </article>
+
+          <article class="aud-card">
+            <span class="aud-tag" data-i18n="aud4Tag">Everyday AI Users</span>
+            <h3 data-i18n="aud4Title">An assistant that respects boundaries</h3>
+            <p data-i18n="aud4Desc">
+              Summarize articles or get help right beside your page. The assistant only sees the World you are using and asks before taking action.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section" id="features">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featEyebrow">Why Loka feels different</span>
+          <h2 data-i18n="featTitle">Simple, fast, and designed for long days</h2>
+          <p data-i18n="featSub">
+            Every detail in Loka is crafted to reduce visual noise, save memory, and keep your accounts safely separated.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </div>
+            <h3 data-i18n="b1Title">Separate Worlds in one window</h3>
+            <p data-i18n="b1Desc">
+              Each World keeps its own logins, bookmarks, history, and settings. Sign in to multiple accounts on the same website without logging out.
+            </p>
+            <div class="bento-note" data-i18n="b1Note">Zero account mix-ups</div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3 data-i18n="b2Title">Fast even with dozens of tabs</h3>
+            <p data-i18n="b2Desc">
+              Tabs you aren't using gently rest to free up memory, then pick up right where you left off. Music and pages you're typing in never get interrupted.
+            </p>
+            <div class="bento-note" data-i18n="b2Note">Light on memory &amp; battery</div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+            </div>
+            <h3 data-i18n="b3Title">Tidy side tabs &amp; pinned apps</h3>
+            <p data-i18n="b3Desc">
+              See full page titles on a clean side list, pin your favorite daily websites for each World, and bring back closed tabs anytime.
+            </p>
+            <div class="bento-note" data-i18n="b3Note">Easy to read &amp; organize</div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <h3 data-i18n="b4Title">Built-in AI that asks first</h3>
+            <p data-i18n="b4Desc">
+              Ask questions or summarize long pages right inside your window. Before submitting any form or sending a message, Loka pauses for your okay.
+            </p>
+            <div class="bento-note" data-i18n="b4Note">You stay in control</div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <h3 data-i18n="b5Title">Comfortable day &amp; night</h3>
+            <p data-i18n="b5Desc">
+              Soft Dark and Warm Light themes reduce eye strain during long hours, while subtle color accents help you recognize each World at a glance.
+            </p>
+            <div class="bento-note" data-i18n="b5Note">Gentle on your eyes</div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3 data-i18n="b6Title">Automatic background updates</h3>
+            <p data-i18n="b6Desc">
+              Works smoothly on Windows, Mac, and Linux. New features and security fixes arrive quietly in the background without interrupting your work.
+            </p>
+            <div class="bento-note" data-i18n="b6Note">Always up to date</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Download Channels -->
+      <section class="section" id="download">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="dlEyebrow">Download</span>
+          <h2 data-i18n="dlTitle">Get Loka for your computer</h2>
+          <p data-i18n="dlSub">
+            Not sure which one to pick? Choose <strong>Stable</strong> for everyday use. You can also install preview versions separately without affecting your saved data.
+          </p>
+        </div>
+
+        <div class="os-filter-bar">
+          <div class="seg-control" id="os-filter" role="group" aria-label="Filter by operating system">
+            <button type="button" class="seg-btn" data-os-filter="auto" aria-pressed="true" data-i18n="osFilterAuto">Recommended</button>
+            <button type="button" class="seg-btn" data-os-filter="linux" aria-pressed="false">Linux</button>
+            <button type="button" class="seg-btn" data-os-filter="mac" aria-pressed="false">macOS</button>
+            <button type="button" class="seg-btn" data-os-filter="windows" aria-pressed="false">Windows</button>
           </div>
         </div>
 
-        <div class="card" data-channel="canary">
-          <div class="card-head">
-            <div class="card-brand">
-              <span class="card-logo-wrap" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none">
-                  <defs>
-                    <mask id="loka-zen-canary">
-                      <rect width="64" height="64" fill="black" />
-                      <circle cx="32" cy="32" r="20.5" fill="white" />
-                      <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
-                      <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
-                      <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
-                    </mask>
-                  </defs>
-                  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
-                  <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-canary)" />
-                </svg>
-                <span class="logo-badge canary">BETA</span>
-              </span>
-              <h2 class="card-title">Loka Canary</h2>
+        <div class="channels" id="channels-grid">
+          <div class="card" data-channel="prod">
+            <div class="card-head">
+              <div class="card-brand">
+                <span class="card-logo-wrap" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none">
+                    <defs>
+                      <mask id="loka-zen-prod">
+                        <rect width="64" height="64" fill="black" />
+                        <circle cx="32" cy="32" r="20.5" fill="white" />
+                        <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
+                        <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
+                        <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
+                      </mask>
+                    </defs>
+                    <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
+                    <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-prod)" />
+                  </svg>
+                </span>
+                <h2 class="card-title">Loka</h2>
+              </div>
+              <span class="badge prod" data-i18n="badgeProd">Stable</span>
             </div>
-            <span class="badge canary">Canary</span>
+            <p class="card-desc" data-i18n="descProd">
+              Best for everyday work. Carefully tested and updates automatically in the background.
+            </p>
+            <div class="meta-row">
+              <span class="meta-ver" id="ver-prod">Checking…</span>
+              <span id="date-prod">—</span>
+            </div>
+            <div class="dl-list" id="dl-prod">
+              <div class="empty-state">Loading installers…</div>
+            </div>
           </div>
-          <p class="card-desc">
-            Early preview builds before Stable. Installs separately with its own Worlds &amp;
-            sessions.
-          </p>
-          <div class="meta-row">
-            <span class="meta-ver" id="ver-canary">Checking…</span>
-            <span id="date-canary">—</span>
+
+          <div class="card" data-channel="canary">
+            <div class="card-head">
+              <div class="card-brand">
+                <span class="card-logo-wrap" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none">
+                    <defs>
+                      <mask id="loka-zen-canary">
+                        <rect width="64" height="64" fill="black" />
+                        <circle cx="32" cy="32" r="20.5" fill="white" />
+                        <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
+                        <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
+                        <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
+                      </mask>
+                    </defs>
+                    <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
+                    <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-canary)" />
+                  </svg>
+                  <span class="logo-badge canary">BETA</span>
+                </span>
+                <h2 class="card-title">Loka Canary</h2>
+              </div>
+              <span class="badge canary" data-i18n="badgeCanary">Preview</span>
+            </div>
+            <p class="card-desc" data-i18n="descCanary">
+              Try upcoming features early. Installs separately so your main Loka stays untouched.
+            </p>
+            <div class="meta-row">
+              <span class="meta-ver" id="ver-canary">Checking…</span>
+              <span id="date-canary">—</span>
+            </div>
+            <div class="dl-list" id="dl-canary">
+              <div class="empty-state">Loading installers…</div>
+            </div>
           </div>
-          <div class="dl-list" id="dl-canary">
-            <div class="empty-state">Loading installers…</div>
+
+          <div class="card" data-channel="daily">
+            <div class="card-head">
+              <div class="card-brand">
+                <span class="card-logo-wrap" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none">
+                    <defs>
+                      <mask id="loka-zen-daily">
+                        <rect width="64" height="64" fill="black" />
+                        <circle cx="32" cy="32" r="20.5" fill="white" />
+                        <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
+                        <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
+                        <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
+                      </mask>
+                    </defs>
+                    <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
+                    <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-daily)" />
+                  </svg>
+                  <span class="logo-badge daily">DEV</span>
+                </span>
+                <h2 class="card-title">Loka Daily</h2>
+              </div>
+              <span class="badge daily" data-i18n="badgeDaily">Daily</span>
+            </div>
+            <p class="card-desc" data-i18n="descDaily">
+              Fresh daily updates for early testers who want to see what's new right away.
+            </p>
+            <div class="meta-row">
+              <span class="meta-ver" id="ver-daily">Checking…</span>
+              <span id="date-daily">—</span>
+            </div>
+            <div class="dl-list" id="dl-daily">
+              <div class="empty-state">Loading installers…</div>
+            </div>
           </div>
         </div>
 
-        <div class="card" data-channel="daily">
-          <div class="card-head">
-            <div class="card-brand">
-              <span class="card-logo-wrap" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none">
-                  <defs>
-                    <mask id="loka-zen-daily">
-                      <rect width="64" height="64" fill="black" />
-                      <circle cx="32" cy="32" r="20.5" fill="white" />
-                      <path d="M 28 43.2 C 20.4 42.2 16.2 36 16.8 27.8 C 22.4 28.2 26.2 32 28 38 C 27.2 40.2 27.5 41.8 28 43.2 Z" fill="black" />
-                      <path d="M 36 43.2 C 43.6 42.2 47.8 36 47.2 27.8 C 41.6 28.2 37.8 32 36 38 C 36.8 40.2 36.5 41.8 36 43.2 Z" fill="black" />
-                      <path d="M 32 17.8 C 36.8 24.4 37.4 34.4 32 43.2 C 26.6 34.4 27.2 24.4 32 17.8 Z" fill="black" />
-                    </mask>
-                  </defs>
-                  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161B" />
-                  <circle cx="32" cy="32" r="20.5" fill="#F4F0E6" mask="url(#loka-zen-daily)" />
-                </svg>
-                <span class="logo-badge daily">DEV</span>
-              </span>
-              <h2 class="card-title">Loka Daily</h2>
-            </div>
-            <span class="badge daily">Dev</span>
+        <div class="features">
+          <div class="feat">
+            <strong data-i18n="feat1Title">Safe to try side-by-side</strong>
+            <span data-i18n="feat1Desc"
+              >Preview versions keep their own data, so they never overwrite your main browser.</span
+            >
           </div>
-          <p class="card-desc">
-            Nightly developer builds from main. Ideal for testing the latest features and fixes.
-          </p>
-          <div class="meta-row">
-            <span class="meta-ver" id="ver-daily">Checking…</span>
-            <span id="date-daily">—</span>
+          <div class="feat">
+            <strong data-i18n="feat2Title">Updates on its own</strong>
+            <span data-i18n="feat2Desc"
+              >New improvements download quietly in the background—just restart when you're ready.</span
+            >
           </div>
-          <div class="dl-list" id="dl-daily">
-            <div class="empty-state">Loading installers…</div>
+          <div class="feat">
+            <strong data-i18n="feat3Title">Simple installation</strong>
+            <span data-i18n="feat3Desc"
+              >Standard installers for Windows, Mac, and Ubuntu/Debian—ready in under a minute.</span
+            >
           </div>
         </div>
       </section>
 
-      <section class="features">
-        <div class="feat">
-          <strong>Side-by-side channels</strong>
-          <span>Stable, Canary, and Dev each use an isolated app ID and userData directory.</span>
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="faqEyebrow">FAQ</span>
+          <h2 data-i18n="faqTitle">Common questions</h2>
         </div>
-        <div class="feat">
-          <strong>Silent background updates</strong>
-          <span>AppImage, macOS DMG/ZIP, and Windows NSIS update automatically like Chrome.</span>
-        </div>
-        <div class="feat">
-          <strong>Debian / Ubuntu (.deb)</strong>
-          <span>Install with <code>sudo apt install ./loka-*.deb</code> for native desktop integration.</span>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="faq1Q">How is Loka different from regular browser profiles or tab groups?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq1A">
+              Regular tab groups still share the same logins, while browser profiles force you to manage lots of separate windows. Loka keeps everything in one tidy window while giving each World its own private logins, bookmarks, and history.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq2Q">Will resting tabs delete what I'm typing or stop my music?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq2A">
+              No. Loka automatically protects tabs playing audio or video, tabs where you've started typing, and the tab you're currently viewing. When a resting tab wakes up, it returns to the exact spot you were reading.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq3Q">Which version should I download?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq3A">
+              Choose Loka (Stable) for daily work. If you enjoy testing new features early, you can install Loka Canary or Daily alongside Stable without losing any of your saved accounts.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq4Q">Can the AI assistant see my other accounts or send things without asking?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq4A">
+              Never. The assistant can only see the World you currently have open, and it always pauses to ask your permission before submitting a form, sending a message, or completing any sensitive step.
+            </div>
+          </details>
         </div>
       </section>
 
       <footer>
-        Loka Browser · Hosted via
-        <a href="https://github.com/FabioNgo/loka-releases" target="_blank" rel="noopener"
-          >FabioNgo/loka-releases</a
-        >
+        <div>
+          <span data-i18n="footerPrefix">Loka Browser · One window. Separate worlds.</span>
+        </div>
+        <div class="footer-links">
+          <a href="roadmap.html" data-i18n="footerRoadmap">Roadmap</a>
+          <a href="https://github.com/FabioNgo/loka-releases" target="_blank" rel="noopener"
+            >FabioNgo/loka-releases ↗</a
+          >
+        </div>
       </footer>
     </div>
 
     <script>
       const API_URL = 'https://api.github.com/repos/FabioNgo/loka-releases/releases';
+      const THEME_STORAGE_KEY = 'loka-download-theme';
+      const LANG_STORAGE_KEY = 'loka-download-lang';
+      const CHANNELS = ['prod', 'canary', 'daily'];
+
+      const I18N = {
+        en: {
+          pageTitle: 'Loka — One window. Separate worlds.',
+          metaDescription:
+            'Loka is a calm browser that keeps your work, personal, and client accounts neatly separated inside one clean window—with a helpful built-in AI assistant.',
+          brandSub: 'One window. Separate worlds.',
+          navAudience: "Who it's for",
+          navFeatures: 'Features',
+          navDownload: 'Download',
+          navFaq: 'FAQ',
+          langGroupLabel: 'Language',
+          themeGroupLabel: 'Color theme',
+          themeLight: 'Light',
+          themeDark: 'Dark',
+          allReleases: 'All Releases ↗',
+          heroPill: 'Calm Design · Separate Spaces · Helpful AI',
+          heroTitle: 'One window. Separate worlds.',
+          heroDesc:
+            'A calm, modern browser for anyone balancing work, clients, and personal life. Keep every account and project in its own private <strong>World</strong>—neatly organized inside a single window.',
+          heroCtaPrimary: 'Download Loka',
+          heroCtaSecondary: 'See how it works',
+          detectedPlatform: 'Your device:',
+          osBannerPlatforms: '· Available for Windows, macOS, and Linux',
+          osUnknown: 'Desktop',
+          pvToday: 'Today',
+          pvSleeping: 'Resting tabs',
+          pvSecure: 'Secure',
+          pvModeBrowser: 'Browse',
+          pvModeAgent: 'AI Helper',
+          pvHint: 'Try it: click C / W / P on the left bar or switch between Browse and AI Helper.',
+          pvShortcut: 'Everything stays in one clean window',
+          audEyebrow: 'Made for you',
+          audTitle: 'Built for people who juggle multiple roles',
+          audSub:
+            'No more opening five messy browser windows or accidentally signing into the wrong account. Give each part of your day its own calm space.',
+          aud1Tag: 'Freelancers & Consultants',
+          aud1Title: 'One space per client',
+          aud1Desc:
+            "Keep each client's email, chat, and documents neatly separated—never mix up accounts or send a message from the wrong profile.",
+          aud2Tag: 'Office & Remote Teams',
+          aud2Title: 'Work & personal side-by-side',
+          aud2Desc:
+            'Stay signed in to your company email, shared drives, and personal accounts at the same time—just one click to switch.',
+          aud3Tag: 'Founders & Managers',
+          aud3Title: 'Calm focus without clutter',
+          aud3Desc:
+            'Move smoothly between operations, finance, and daily reading while unused tabs rest quietly to keep your computer fast.',
+          aud4Tag: 'Everyday AI Users',
+          aud4Title: 'An assistant that respects boundaries',
+          aud4Desc:
+            'Summarize articles or get help right beside your page. The assistant only sees the World you are using and asks before taking action.',
+          featEyebrow: 'Why Loka feels different',
+          featTitle: 'Simple, fast, and designed for long days',
+          featSub:
+            'Every detail in Loka is crafted to reduce visual noise, save memory, and keep your accounts safely separated.',
+          b1Title: 'Separate Worlds in one window',
+          b1Desc:
+            'Each World keeps its own logins, bookmarks, history, and settings. Sign in to multiple accounts on the same website without logging out.',
+          b1Note: 'Zero account mix-ups',
+          b2Title: 'Fast even with dozens of tabs',
+          b2Desc:
+            "Tabs you aren't using gently rest to free up memory, then pick up right where you left off. Music and pages you're typing in never get interrupted.",
+          b2Note: 'Light on memory & battery',
+          b3Title: 'Tidy side tabs & pinned apps',
+          b3Desc:
+            'See full page titles on a clean side list, pin your favorite daily websites for each World, and bring back closed tabs anytime.',
+          b3Note: 'Easy to read & organize',
+          b4Title: 'Built-in AI that asks first',
+          b4Desc:
+            'Ask questions or summarize long pages right inside your window. Before submitting any form or sending a message, Loka pauses for your okay.',
+          b4Note: 'You stay in control',
+          b5Title: 'Comfortable day & night',
+          b5Desc:
+            'Soft Dark and Warm Light themes reduce eye strain during long hours, while subtle color accents help you recognize each World at a glance.',
+          b5Note: 'Gentle on your eyes',
+          b6Title: 'Automatic background updates',
+          b6Desc:
+            'Works smoothly on Windows, Mac, and Linux. New features and security fixes arrive quietly in the background without interrupting your work.',
+          b6Note: 'Always up to date',
+          dlEyebrow: 'Download',
+          dlTitle: 'Get Loka for your computer',
+          dlSub:
+            'Not sure which one to pick? Choose <strong>Stable</strong> for everyday use. You can also install preview versions separately without affecting your saved data.',
+          osFilterAuto: 'Recommended',
+          badgeProd: 'Stable',
+          badgeCanary: 'Preview',
+          badgeDaily: 'Daily',
+          descProd:
+            'Best for everyday work. Carefully tested and updates automatically in the background.',
+          descCanary:
+            'Try upcoming features early. Installs separately so your main Loka stays untouched.',
+          descDaily:
+            "Fresh daily updates for early testers who want to see what's new right away.",
+          feat1Title: 'Safe to try side-by-side',
+          feat1Desc:
+            'Preview versions keep their own data, so they never overwrite your main browser.',
+          feat2Title: 'Updates on its own',
+          feat2Desc:
+            "New improvements download quietly in the background—just restart when you're ready.",
+          feat3Title: 'Simple installation',
+          feat3Desc:
+            'Standard installers for Windows, Mac, and Ubuntu/Debian—ready in under a minute.',
+          faqEyebrow: 'FAQ',
+          faqTitle: 'Common questions',
+          faq1Q: 'How is Loka different from regular browser profiles or tab groups?',
+          faq1A:
+            'Regular tab groups still share the same logins, while browser profiles force you to manage lots of separate windows. Loka keeps everything in one tidy window while giving each World its own private logins, bookmarks, and history.',
+          faq2Q: "Will resting tabs delete what I'm typing or stop my music?",
+          faq2A:
+            "No. Loka automatically protects tabs playing audio or video, tabs where you've started typing, and the tab you're currently viewing. When a resting tab wakes up, it returns to the exact spot you were reading.",
+          faq3Q: 'Which version should I download?',
+          faq3A:
+            'Choose Loka (Stable) for daily work. If you enjoy testing new features early, you can install Loka Canary or Daily alongside Stable without losing any of your saved accounts.',
+          faq4Q: 'Can the AI assistant see my other accounts or send things without asking?',
+          faq4A:
+            'Never. The assistant can only see the World you currently have open, and it always pauses to ask your permission before submitting a form, sending a message, or completing any sensitive step.',
+          footerPrefix: 'Loka Browser · One window. Separate worlds.',
+          footerRoadmap: 'Roadmap',
+          checking: 'Checking…',
+          loadingInstallers: 'Loading installers…',
+          notPublished: 'Not published yet',
+          noBuildsYet: 'No builds published for this channel yet.',
+          latestBuild: 'Latest version',
+          noInstallerFiles: 'No installer files found for this device.',
+          unavailable: 'Unavailable',
+          openGithubRelease: 'Open Download Page',
+          subDeb: 'Ubuntu / Debian',
+          subAppImage: 'Portable · Auto-updates',
+          subElectrobun: 'Linux Archive',
+          subMac: 'Mac Installer',
+          subNsis: 'Windows Installer',
+        },
+        vi: {
+          pageTitle: 'Loka — Một cửa sổ. Đa thế giới tách biệt.',
+          metaDescription:
+            'Loka là trình duyệt nhẹ nhàng giúp tách biệt tài khoản công việc, khách hàng và cá nhân trong cùng một cửa sổ gọn gàng — kèm trợ lý AI luôn hỏi ý kiến bạn.',
+          brandSub: 'Một cửa sổ. Đa thế giới tách biệt.',
+          navAudience: 'Dành cho ai',
+          navFeatures: 'Tính năng',
+          navDownload: 'Tải xuống',
+          navFaq: 'Hỏi đáp',
+          langGroupLabel: 'Ngôn ngữ',
+          themeGroupLabel: 'Giao diện sáng tối',
+          themeLight: 'Sáng',
+          themeDark: 'Tối',
+          allReleases: 'Tất cả bản phát hành ↗',
+          heroPill: 'Thiết kế Tĩnh tại · Không gian Tách biệt · Trợ lý AI',
+          heroTitle: 'Một cửa sổ. Đa thế giới tách biệt.',
+          heroDesc:
+            'Trình duyệt hiện đại, nhẹ nhàng cho người phải xoay xở giữa công việc, khách hàng và cuộc sống cá nhân. Giữ từng tài khoản và dự án trong một <strong>World</strong> riêng tư — gọn gàng trong một cửa sổ duy nhất.',
+          heroCtaPrimary: 'Tải xuống Loka',
+          heroCtaSecondary: 'Xem cách hoạt động',
+          detectedPlatform: 'Thiết bị của bạn:',
+          osBannerPlatforms: '· Có mặt trên Windows, macOS và Linux',
+          osUnknown: 'Máy tính',
+          pvToday: 'Đang mở',
+          pvSleeping: 'Tab đang nghỉ',
+          pvSecure: 'An toàn',
+          pvModeBrowser: 'Duyệt web',
+          pvModeAgent: 'Trợ lý AI',
+          pvHint: 'Thử ngay: bấm C / W / P ở thanh bên trái hoặc chuyển qua lại giữa Duyệt web và Trợ lý AI.',
+          pvShortcut: 'Mọi thứ gói gọn trong một cửa sổ',
+          audEyebrow: 'Dành cho bạn',
+          audTitle: 'Thiết kế cho người đảm nhiệm nhiều vai trò cùng lúc',
+          audSub:
+            'Không còn cảnh mở năm bảy cửa sổ rối rắm hay vô tình nhắn nhầm bằng tài khoản khác. Mỗi phần trong ngày đều có một không gian riêng yên tĩnh.',
+          aud1Tag: 'Làm tự do & Tư vấn',
+          aud1Title: 'Mỗi khách hàng một không gian',
+          aud1Desc:
+            'Giữ email, tin nhắn và tài liệu của từng khách hàng tách biệt hoàn toàn — không bao giờ nhầm tài khoản hay gửi nhầm người.',
+          aud2Tag: 'Văn phòng & Làm từ xa',
+          aud2Title: 'Việc công và việc riêng song song',
+          aud2Desc:
+            'Đăng nhập cùng lúc email công ty, tài liệu nhóm và tài khoản cá nhân — chỉ một cú bấm là chuyển qua lại.',
+          aud3Tag: 'Chủ doanh nghiệp & Quản lý',
+          aud3Title: 'Tập trung nhẹ nhàng, không bừa bộn',
+          aud3Desc:
+            'Chuyển mượt mà giữa vận hành, tài chính và đọc tin tức trong khi các tab chưa dùng tới sẽ tự nghỉ để máy luôn nhanh.',
+          aud4Tag: 'Người dùng thích AI hỗ trợ',
+          aud4Title: 'Trợ lý AI biết giữ đúng ranh giới',
+          aud4Desc:
+            'Tóm tắt bài viết hoặc hỗ trợ ngay cạnh trang bạn đang xem. Trợ lý chỉ thấy đúng World hiện tại và luôn hỏi trước khi thực hiện thao tác.',
+          featEyebrow: 'Điểm khác biệt của Loka',
+          featTitle: 'Đơn giản, mượt mà và tối ưu cho cả ngày dài',
+          featSub:
+            'Mọi chi tiết trên Loka đều hướng tới sự gọn gàng, tiết kiệm bộ nhớ và giữ cho các tài khoản của bạn không bao giờ lẫn vào nhau.',
+          b1Title: 'Nhiều thế giới trong một cửa sổ',
+          b1Desc:
+            'Mỗi World lưu riêng tài khoản đăng nhập, dấu trang, lịch sử và cài đặt. Bạn có thể đăng nhập nhiều tài khoản trên cùng một trang web mà không cần thoát ra.',
+          b1Note: 'Không bao giờ nhầm tài khoản',
+          b2Title: 'Mượt mà dù mở hàng chục tab',
+          b2Desc:
+            'Những tab lâu không chạm tới sẽ tự nghỉ để máy nhẹ và đỡ tốn pin, rồi mở lại đúng vị trí bạn đang đọc. Nhạc đang phát hay nội dung đang gõ dở luôn được giữ nguyên.',
+          b2Note: 'Nhẹ máy & tiết kiệm pin',
+          b3Title: 'Danh sách tab dọc & ứng dụng ghim',
+          b3Desc:
+            'Xem rõ tên trang web ở thanh bên gọn gàng, ghim sẵn các trang hay dùng cho từng World và mở lại tab vừa lỡ tay đóng bất cứ lúc nào.',
+          b3Note: 'Dễ nhìn & dễ sắp xếp',
+          b4Title: 'Trợ lý AI luôn hỏi trước khi làm',
+          b4Desc:
+            'Hỏi đáp hoặc tóm tắt trang dài ngay bên cạnh. Trước khi gửi biểu mẫu hay gửi tin nhắn, Loka luôn dừng lại chờ bạn đồng ý.',
+          b4Note: 'Bạn luôn nắm quyền kiểm soát',
+          b5Title: 'Dịu mắt cả ngày lẫn đêm',
+          b5Desc:
+            'Giao diện Tối êm dịu và Sáng ấm áp giúp giảm mỏi mắt khi làm việc lâu, kết hợp màu nhấn nhẹ để bạn nhận ra ngay mình đang ở World nào.',
+          b5Note: 'Êm dịu cho đôi mắt',
+          b6Title: 'Tự động cập nhật êm ái',
+          b6Desc:
+            'Hoạt động ổn định trên Windows, Mac và Linux. Tính năng mới và bản vá bảo mật tự động tải về âm thầm mà không làm gián đoạn công việc.',
+          b6Note: 'Luôn có phiên bản mới nhất',
+          dlEyebrow: 'Tải xuống',
+          dlTitle: 'Cài đặt Loka cho máy tính của bạn',
+          dlSub:
+            'Nếu chưa biết chọn bản nào, hãy dùng bản <strong>Ổn định</strong> cho công việc hằng ngày. Bạn cũng có thể cài thêm bản thử nghiệm mà không ảnh hưởng dữ liệu đang có.',
+          osFilterAuto: 'Đề xuất',
+          badgeProd: 'Ổn định',
+          badgeCanary: 'Xem trước',
+          badgeDaily: 'Hằng ngày',
+          descProd:
+            'Phù hợp nhất cho công việc hằng ngày. Đã kiểm tra kỹ và tự động cập nhật âm thầm.',
+          descCanary:
+            'Trải nghiệm sớm các tính năng mới. Cài đặt tách biệt nên không ảnh hưởng bản Loka chính.',
+          descDaily:
+            'Cập nhật mới mỗi ngày cho người thích khám phá sớm các cải tiến vừa ra mắt.',
+          feat1Title: 'Thử nghiệm an toàn song song',
+          feat1Desc:
+            'Các bản xem trước dùng dữ liệu riêng, không bao giờ ghi đè lên trình duyệt chính của bạn.',
+          feat2Title: 'Tự động cập nhật',
+          feat2Desc:
+            'Bản cập nhật mới tự tải về âm thầm — bạn chỉ cần mở lại ứng dụng khi rảnh.',
+          feat3Title: 'Cài đặt đơn giản',
+          feat3Desc:
+            'Bộ cài chuẩn cho Windows, Mac và Ubuntu/Debian — sẵn sàng sử dụng chỉ trong chưa đầy một phút.',
+          faqEyebrow: 'Hỏi đáp',
+          faqTitle: 'Câu hỏi thường gặp',
+          faq1Q: 'Loka khác gì với việc tạo nhiều hồ sơ hoặc nhóm tab trên trình duyệt thường?',
+          faq1A:
+            'Nhóm tab thông thường vẫn dùng chung tài khoản đăng nhập, còn tạo nhiều hồ sơ lại khiến bạn phải mở quá nhiều cửa sổ rời rạc. Loka giữ mọi thứ trong một cửa sổ gọn gàng nhưng tách riêng hoàn toàn tài khoản, dấu trang và lịch sử cho từng World.',
+          faq2Q: 'Tab tự nghỉ có làm mất chữ đang gõ hay tắt nhạc đang nghe không?',
+          faq2A:
+            'Không. Loka tự động bảo vệ các tab đang phát nhạc hoặc video, các tab bạn đang nhập liệu dở và tab bạn đang xem. Khi bấm mở lại tab đang nghỉ, trang sẽ hiện ra đúng vị trí bạn đọc trước đó.',
+          faq3Q: 'Tôi nên tải phiên bản nào?',
+          faq3A:
+            'Hãy chọn Loka (Ổn định) cho nhu cầu hằng ngày. Nếu muốn dùng thử tính năng mới sớm, bạn có thể cài thêm Loka Canary hoặc Daily song song mà không mất dữ liệu cũ.',
+          faq4Q: 'Trợ lý AI có xem được tài khoản khác của tôi hay tự ý gửi thông tin không?',
+          faq4A:
+            'Không bao giờ. Trợ lý chỉ nhìn thấy đúng World bạn đang mở, và luôn dừng lại chờ bạn bấm đồng ý trước khi gửi biểu mẫu, nhắn tin hay thực hiện bất kỳ bước quan trọng nào.',
+          footerPrefix: 'Trình duyệt Loka · Một cửa sổ. Đa thế giới tách biệt.',
+          footerRoadmap: 'Lộ trình',
+          checking: 'Đang kiểm tra…',
+          loadingInstallers: 'Đang tải bộ cài…',
+          notPublished: 'Chưa phát hành',
+          noBuildsYet: 'Chưa có bản dựng nào cho kênh này.',
+          latestBuild: 'Phiên bản mới nhất',
+          noInstallerFiles: 'Không tìm thấy tệp cài đặt phù hợp cho thiết bị này.',
+          unavailable: 'Không khả dụng',
+          openGithubRelease: 'Mở trang tải xuống',
+          subDeb: 'Ubuntu / Debian',
+          subAppImage: 'Chạy ngay · Tự cập nhật',
+          subElectrobun: 'Gói cài Linux',
+          subMac: 'Bộ cài cho Mac',
+          subNsis: 'Bộ cài Windows',
+        },
+      };
+
+      const PREVIEW_WORLDS = {
+        client: {
+          accent: '#7c8cf8',
+          badge: { en: 'Private', vi: 'Riêng tư' },
+          name: { en: 'Client · Acme', vi: 'Khách · Acme' },
+          pins: ['Mail', 'Chat', 'Docs'],
+          activeTabs: [
+            { title: 'Acme Project Hub', tag: { en: 'active', vi: 'đang xem' } },
+            { title: 'Proposal Draft v4', tag: { en: '2m', vi: '2p' } },
+          ],
+          sleepTabs: [{ title: 'Q3 Meeting Notes', tag: { en: 'resting', vi: 'đang nghỉ' } }],
+          url: 'https://mail.acme-client.com',
+          kicker: {
+            en: 'Client Space · Separate Logins',
+            vi: 'Không gian Khách hàng · Đăng nhập riêng',
+          },
+          pageTitle: {
+            en: 'Acme Project Hub',
+            vi: 'Trang Dự án Acme',
+          },
+          pageCopy: {
+            en: 'Your logins, saved pages, and browsing history stay inside this World—completely separate from your personal or company accounts.',
+            vi: 'Tài khoản đăng nhập, trang đã lưu và lịch sử lướt web nằm gọn trong World này — tách biệt hoàn toàn với tài khoản cá nhân hay công ty.',
+          },
+          chips: {
+            en: ['Email: alex@acme.co', 'Own bookmarks', 'No account mix-up'],
+            vi: ['Email: alex@acme.co', 'Dấu trang riêng', 'Không lẫn tài khoản'],
+          },
+          sideStep: {
+            browser: {
+              en: 'AI Assistant ready: summarize the 3 client emails in this tab without seeing your other Worlds.',
+              vi: 'Trợ lý AI sẵn sàng: tóm tắt 3 email khách hàng ở tab này mà không thấy các World khác của bạn.',
+            },
+            agent: {
+              en: 'Drafting a quick summary of today’s Acme meeting notes right beside your page.',
+              vi: 'Đang soạn nhanh bản tóm tắt ghi chú cuộc họp Acme hôm nay ngay bên cạnh trang của bạn.',
+            },
+          },
+          sideGate: {
+            browser: {
+              en: '1 unused tab is resting quietly to keep your computer fast.',
+              vi: '1 tab chưa dùng đang nghỉ nhẹ nhàng để giữ máy luôn mượt.',
+            },
+            agent: {
+              en: 'Waiting for your okay before sending this reply to the client.',
+              vi: 'Đang chờ bạn bấm đồng ý trước khi gửi phản hồi này cho khách hàng.',
+            },
+          },
+        },
+        work: {
+          accent: '#34c789',
+          badge: { en: 'Private', vi: 'Riêng tư' },
+          name: { en: 'Company · Team', vi: 'Công ty · Nhóm' },
+          pins: ['Inbox', 'Drive', 'Calendar'],
+          activeTabs: [
+            { title: 'Weekly Team Plan', tag: { en: 'active', vi: 'đang xem' } },
+            { title: 'Shared Budget Sheet', tag: { en: '5m', vi: '5p' } },
+          ],
+          sleepTabs: [{ title: 'Travel Reimbursements', tag: { en: 'resting', vi: 'đang nghỉ' } }],
+          url: 'https://workspace.mycompany.com/plan',
+          kicker: {
+            en: 'Work Space · Separate Logins',
+            vi: 'Không gian Công việc · Đăng nhập riêng',
+          },
+          pageTitle: {
+            en: 'Weekly Team Plan & Shared Files',
+            vi: 'Kế hoạch Tuần & Tài liệu Nhóm',
+          },
+          pageCopy: {
+            en: 'Stay signed into your work email and team drives all day—no need for incognito windows or switching browser profiles.',
+            vi: 'Đăng nhập sẵn email công ty và thư mục nhóm suốt cả ngày — không cần mở tab ẩn danh hay chuyển nhiều cửa sổ.',
+          },
+          chips: {
+            en: ['Work: alex@company.com', '3 pinned apps', 'Fast switching'],
+            vi: ['Công việc: alex@company.com', '3 trang đã ghim', 'Chuyển nhanh 1 chạm'],
+          },
+          sideStep: {
+            browser: {
+              en: 'AI Assistant ready: turn this long team document into 5 clear action items.',
+              vi: 'Trợ lý AI sẵn sàng: rút gọn tài liệu nhóm này thành 5 đầu việc rõ ràng.',
+            },
+            agent: {
+              en: 'Pulling key deadlines from your open team plan into a clean checklist.',
+              vi: 'Đang tổng hợp các mốc thời gian quan trọng từ kế hoạch nhóm thành danh sách gọn gàng.',
+            },
+          },
+          sideGate: {
+            browser: {
+              en: 'Work bookmarks and history stay neatly separated from your personal space.',
+              vi: 'Dấu trang và lịch sử công việc được giữ tách riêng khỏi không gian cá nhân.',
+            },
+            agent: {
+              en: 'Waiting for your okay before sharing this summary with your team.',
+              vi: 'Đang chờ bạn bấm đồng ý trước khi chia sẻ bản tóm tắt này với nhóm.',
+            },
+          },
+        },
+        personal: {
+          accent: '#e6a94e',
+          badge: { en: 'Private', vi: 'Riêng tư' },
+          name: { en: 'Personal', vi: 'Cá nhân' },
+          pins: ['Notes', 'Music', 'Read'],
+          activeTabs: [
+            { title: 'Focus Playlist', tag: { en: 'playing', vi: 'đang phát' } },
+            { title: 'Weekend Reading List', tag: { en: '1m', vi: '1p' } },
+          ],
+          sleepTabs: [{ title: 'Holiday Flight Ideas', tag: { en: 'resting', vi: 'đang nghỉ' } }],
+          url: 'https://notes.personal.app/reading-list',
+          kicker: {
+            en: 'Personal Space · Private',
+            vi: 'Không gian Cá nhân · Riêng tư',
+          },
+          pageTitle: {
+            en: 'Personal Reading & Music',
+            vi: 'Đọc sách & Nghe nhạc Cá nhân',
+          },
+          pageCopy: {
+            en: 'Keep your private bookmarks, music, and personal accounts completely separate from client and company work.',
+            vi: 'Giữ dấu trang riêng tư, danh sách nhạc và tài khoản cá nhân tách biệt hoàn toàn khỏi công việc.',
+          },
+          chips: {
+            en: ['Email: alex@home.com', 'Music stays playing', 'Day & night themes'],
+            vi: ['Email: alex@home.com', 'Nhạc luôn phát mượt', 'Giao diện Sáng / Tối'],
+          },
+          sideStep: {
+            browser: {
+              en: 'AI Assistant ready: summarize this article in plain, easy-to-read points.',
+              vi: 'Trợ lý AI sẵn sàng: tóm tắt bài viết này thành vài ý chính dễ đọc.',
+            },
+            agent: {
+              en: 'Saving the key takeaways from this article into your personal reading notes.',
+              vi: 'Đang lưu các ý chính từ bài viết vào ghi chú đọc cá nhân của bạn.',
+            },
+          },
+          sideGate: {
+            browser: {
+              en: 'Music protection: Focus Playlist will never be paused while resting other tabs.',
+              vi: 'Bảo vệ âm thanh: Tab nhạc sẽ không bao giờ bị tắt khi các tab khác nghỉ.',
+            },
+            agent: {
+              en: 'Your Client and Company accounts remain completely hidden from this space.',
+              vi: 'Tài khoản Khách hàng và Công ty hoàn toàn tách biệt khỏi không gian này.',
+            },
+          },
+        },
+      };
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_) {}
+      }
+
+      let currentTheme =
+        document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      let currentLang = document.documentElement.getAttribute('lang') === 'vi' ? 'vi' : 'en';
+      let currentWorld = 'client';
+      let currentPreviewMode = 'browser';
+      let currentOsFilter = 'auto';
+
+      const releaseState = {
+        status: 'loading',
+        releases: null,
+      };
+
+      function t(key) {
+        const dict = I18N[currentLang] || I18N.en;
+        return dict[key] || I18N.en[key] || '';
+      }
 
       function detectOS() {
         const ua = navigator.userAgent.toLowerCase();
@@ -640,33 +2197,33 @@
         return 'unknown';
       }
 
-      const os = detectOS();
-      const osLabels = {
-        linux: 'Linux',
-        mac: 'macOS',
-        windows: 'Windows',
-        unknown: 'Desktop',
-      };
-      document.getElementById('detected-os').textContent = osLabels[os];
+      const detectedOs = detectOS();
+
+      function getOsLabel() {
+        if (detectedOs === 'linux') return 'Linux';
+        if (detectedOs === 'mac') return 'macOS';
+        if (detectedOs === 'windows') return 'Windows';
+        return t('osUnknown');
+      }
 
       function classifyAsset(name) {
         if (name.endsWith('.deb')) {
-          return { os: 'linux', label: 'Linux (.deb)', sub: 'Debian / Ubuntu', order: 1 };
+          return { os: 'linux', label: 'Linux (.deb)', subKey: 'subDeb', order: 1 };
         }
         if (name.endsWith('.AppImage')) {
-          return { os: 'linux', label: 'Linux (AppImage)', sub: 'Auto-update enabled', order: 2 };
+          return { os: 'linux', label: 'Linux (AppImage)', subKey: 'subAppImage', order: 2 };
         }
         if (name.includes('linux') && name.endsWith('-Setup.tar.gz')) {
-          return { os: 'linux', label: 'Linux (.tar.gz)', sub: 'Electrobun Setup', order: 2 };
+          return { os: 'linux', label: 'Linux (.tar.gz)', subKey: 'subElectrobun', order: 2 };
         }
         if (name.endsWith('.dmg')) {
-          return { os: 'mac', label: 'macOS (.dmg)', sub: 'Apple Silicon / Universal', order: 3 };
+          return { os: 'mac', label: 'macOS (.dmg)', subKey: 'subMac', order: 3 };
         }
         if (name.endsWith('.exe')) {
-          return { os: 'windows', label: 'Windows (.exe)', sub: 'NSIS Installer', order: 4 };
+          return { os: 'windows', label: 'Windows (.exe)', subKey: 'subNsis', order: 4 };
         }
         if (name.includes('win') && name.includes('Setup') && name.endsWith('.zip')) {
-          return { os: 'windows', label: 'Windows (.zip)', sub: 'Electrobun Setup', order: 4 };
+          return { os: 'windows', label: 'Windows (.zip)', subKey: 'subElectrobun', order: 4 };
         }
         return null;
       }
@@ -684,83 +2241,263 @@
         return fallbackLabel;
       }
 
-      async function loadReleases() {
-        const channels = ['prod', 'canary', 'daily'];
-        try {
-          const res = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const releases = await res.json();
+      function renderPreview() {
+        const w = PREVIEW_WORLDS[currentWorld] || PREVIEW_WORLDS.client;
+        const lang = currentLang;
 
-          for (const ch of channels) {
-            const tag = ch + '-latest';
-            const rel = releases.find((r) => r.tag_name === tag);
-            const verEl = document.getElementById('ver-' + ch);
-            const dateEl = document.getElementById('date-' + ch);
-            const listEl = document.getElementById('dl-' + ch);
+        document.documentElement.style.setProperty('--ws-accent', w.accent);
 
-            if (!rel || !rel.assets || rel.assets.length === 0) {
-              verEl.textContent = 'Not published yet';
-              dateEl.textContent = '—';
-              listEl.innerHTML = '<div class="empty-state">No builds published for this channel yet.</div>';
-              continue;
-            }
+        document.querySelectorAll('[data-world]').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-world') === currentWorld);
+        });
+        document.querySelectorAll('[data-pv-mode]').forEach((btn) => {
+          btn.setAttribute(
+            'aria-pressed',
+            btn.getAttribute('data-pv-mode') === currentPreviewMode ? 'true' : 'false'
+          );
+        });
 
-            const assetTimes = rel.assets.map((a) =>
-              Date.parse(a.updated_at || rel.published_at || rel.created_at)
-            );
-            const newestTime = Math.max(...assetTimes);
-            const freshAssets = rel.assets.filter(
-              (a) =>
-                newestTime - Date.parse(a.updated_at || rel.published_at || rel.created_at) <
-                12 * 60 * 60 * 1000
-            );
+        document.getElementById('pv-world-name').textContent = w.name[lang];
+        document.getElementById('pv-world-badge').textContent = w.badge[lang];
+        document.getElementById('pv-pins').innerHTML = w.pins
+          .map((p) => `<div class="ptabs-pin">${p}</div>`)
+          .join('');
+        document.getElementById('pv-tabs-active').innerHTML = w.activeTabs
+          .map(
+            (tab, i) =>
+              `<div class="ptab-item ${i === 0 ? 'is-active' : ''}"><span>${tab.title}</span><span class="ptab-tag">${tab.tag[lang]}</span></div>`
+          )
+          .join('');
+        document.getElementById('pv-tabs-sleep').innerHTML = w.sleepTabs
+          .map(
+            (tab) =>
+              `<div class="ptab-item is-sleep"><span>${tab.title}</span><span class="ptab-tag">${tab.tag[lang]}</span></div>`
+          )
+          .join('');
 
-            verEl.textContent = extractVersion(freshAssets, 'Latest build');
-            const updatedAt = new Date(newestTime);
-            dateEl.textContent = updatedAt.toLocaleDateString(undefined, {
-              month: 'short',
-              day: 'numeric',
-            });
+        document.getElementById('pv-url').textContent = w.url;
+        document.getElementById('pv-kicker').textContent = w.kicker[lang];
+        document.getElementById('pv-page-title').textContent = w.pageTitle[lang];
+        document.getElementById('pv-page-copy').textContent = w.pageCopy[lang];
+        document.getElementById('pv-chips').innerHTML = w.chips[lang]
+          .map((c) => `<span class="pcanvas-chip">${c}</span>`)
+          .join('');
 
-            const items = freshAssets
-              .map((a) => {
-                const info = classifyAsset(a.name);
-                return info ? { asset: a, info } : null;
-              })
-              .filter(Boolean)
-              .sort((a, b) => {
-                const aMatch = a.info.os === os ? 0 : 1;
-                const bMatch = b.info.os === os ? 0 : 1;
-                if (aMatch !== bMatch) return aMatch - bMatch;
-                return a.info.order - b.info.order;
-              });
+        document.getElementById('pv-side-title').textContent =
+          currentPreviewMode === 'agent'
+            ? lang === 'vi'
+              ? 'Trợ lý AI'
+              : 'AI Helper'
+            : lang === 'vi'
+              ? 'Trợ lý AI'
+              : 'AI Assistant';
+        document.getElementById('pv-side-badge').textContent = w.badge[lang];
+        document.getElementById('pv-side-step').textContent = w.sideStep[currentPreviewMode][lang];
+        document.getElementById('pv-side-gate').textContent = w.sideGate[currentPreviewMode][lang];
+      }
 
-            if (items.length === 0) {
-              listEl.innerHTML = '<div class="empty-state">No installer files found.</div>';
-              continue;
-            }
+      function renderReleases() {
+        const dateLocale = currentLang === 'vi' ? 'vi-VN' : 'en-US';
+        const targetOs = currentOsFilter === 'auto' ? detectedOs : currentOsFilter;
 
-            listEl.innerHTML = items
-              .map(({ asset, info }, idx) => {
-                const isRec = idx === 0 && info.os === os;
-                return `<a class="dl-btn is-${ch} ${isRec ? 'is-recommended' : ''}" href="${asset.browser_download_url}">
-                  <span>${info.label}</span>
-                  <span class="dl-sub">${formatBytes(asset.size)} · ${info.sub}</span>
-                </a>`;
-              })
-              .join('');
+        if (releaseState.status === 'loading') {
+          for (const ch of CHANNELS) {
+            document.getElementById('ver-' + ch).textContent = t('checking');
+            document.getElementById('date-' + ch).textContent = '—';
+            document.getElementById('dl-' + ch).innerHTML =
+              `<div class="empty-state">${t('loadingInstallers')}</div>`;
           }
-        } catch (err) {
-          for (const ch of channels) {
-            document.getElementById('ver-' + ch).textContent = 'Unavailable';
+          return;
+        }
+
+        if (releaseState.status === 'error' || !Array.isArray(releaseState.releases)) {
+          for (const ch of CHANNELS) {
+            document.getElementById('ver-' + ch).textContent = t('unavailable');
+            document.getElementById('date-' + ch).textContent = '—';
             document.getElementById('dl-' + ch).innerHTML =
               `<a class="dl-btn" href="https://github.com/FabioNgo/loka-releases/releases/tag/${ch}-latest" target="_blank" rel="noopener">
-                <span>Open GitHub Release</span><span class="dl-sub">↗</span>
+                <span>${t('openGithubRelease')}</span><span class="dl-sub">↗</span>
               </a>`;
           }
+          return;
+        }
+
+        for (const ch of CHANNELS) {
+          const tag = ch + '-latest';
+          const rel = releaseState.releases.find((r) => r.tag_name === tag);
+          const verEl = document.getElementById('ver-' + ch);
+          const dateEl = document.getElementById('date-' + ch);
+          const listEl = document.getElementById('dl-' + ch);
+
+          if (!rel || !rel.assets || rel.assets.length === 0) {
+            verEl.textContent = t('notPublished');
+            dateEl.textContent = '—';
+            listEl.innerHTML = `<div class="empty-state">${t('noBuildsYet')}</div>`;
+            continue;
+          }
+
+          const assetTimes = rel.assets.map((a) =>
+            Date.parse(a.updated_at || rel.published_at || rel.created_at)
+          );
+          const newestTime = Math.max(...assetTimes);
+          const freshAssets = rel.assets.filter(
+            (a) =>
+              newestTime - Date.parse(a.updated_at || rel.published_at || rel.created_at) <
+              12 * 60 * 60 * 1000
+          );
+
+          verEl.textContent = extractVersion(freshAssets, t('latestBuild'));
+          const updatedAt = new Date(newestTime);
+          dateEl.textContent = updatedAt.toLocaleDateString(dateLocale, {
+            month: 'short',
+            day: 'numeric',
+          });
+
+          const allItems = freshAssets
+            .map((a) => {
+              const info = classifyAsset(a.name);
+              return info ? { asset: a, info } : null;
+            })
+            .filter(Boolean);
+
+          const filteredItems =
+            currentOsFilter === 'auto'
+              ? allItems
+              : allItems.filter((item) => item.info.os === currentOsFilter);
+
+          const items = filteredItems.sort((a, b) => {
+            const aMatch = a.info.os === targetOs ? 0 : 1;
+            const bMatch = b.info.os === targetOs ? 0 : 1;
+            if (aMatch !== bMatch) return aMatch - bMatch;
+            return a.info.order - b.info.order;
+          });
+
+          if (items.length === 0) {
+            listEl.innerHTML = `<div class="empty-state">${t('noInstallerFiles')}</div>`;
+            continue;
+          }
+
+          listEl.innerHTML = items
+            .map(({ asset, info }, idx) => {
+              const isRec = idx === 0 && info.os === targetOs;
+              return `<a class="dl-btn is-${ch} ${isRec ? 'is-recommended' : ''}" href="${asset.browser_download_url}">
+                <span>${info.label}</span>
+                <span class="dl-sub">${formatBytes(asset.size)} · ${t(info.subKey)}</span>
+              </a>`;
+            })
+            .join('');
         }
       }
 
+      function applyTheme(nextTheme, persist) {
+        currentTheme = nextTheme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (persist) {
+          safeSetStorage(THEME_STORAGE_KEY, currentTheme);
+        }
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.setAttribute(
+            'aria-pressed',
+            btn.getAttribute('data-set-theme') === currentTheme ? 'true' : 'false'
+          );
+        });
+      }
+
+      function applyLanguage(nextLang, persist) {
+        currentLang = nextLang === 'vi' ? 'vi' : 'en';
+        document.documentElement.setAttribute('lang', currentLang);
+        if (persist) {
+          safeSetStorage(LANG_STORAGE_KEY, currentLang);
+        }
+
+        document.title = t('pageTitle');
+        const metaDesc = document.getElementById('meta-description');
+        if (metaDesc) {
+          metaDesc.setAttribute('content', t('metaDescription'));
+        }
+
+        const langGroup = document.getElementById('lang-switcher');
+        if (langGroup) langGroup.setAttribute('aria-label', t('langGroupLabel'));
+        const themeGroup = document.getElementById('theme-switcher');
+        if (themeGroup) themeGroup.setAttribute('aria-label', t('themeGroupLabel'));
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (key) el.innerHTML = t(key);
+        });
+
+        document.querySelectorAll('[data-lang]').forEach((btn) => {
+          btn.setAttribute(
+            'aria-pressed',
+            btn.getAttribute('data-lang') === currentLang ? 'true' : 'false'
+          );
+        });
+
+        document.getElementById('detected-os').textContent = getOsLabel();
+        const heroCta = document.getElementById('hero-primary-cta');
+        if (heroCta && detectedOs !== 'unknown') {
+          heroCta.textContent = `${t('heroCtaPrimary')} · ${getOsLabel()}`;
+        }
+
+        renderPreview();
+        renderReleases();
+      }
+
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-set-theme'), true);
+        });
+      });
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      document.querySelectorAll('[data-world]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentWorld = btn.getAttribute('data-world') || 'client';
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll('[data-pv-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPreviewMode = btn.getAttribute('data-pv-mode') || 'browser';
+          renderPreview();
+        });
+      });
+
+      document.querySelectorAll('[data-os-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentOsFilter = btn.getAttribute('data-os-filter') || 'auto';
+          document.querySelectorAll('[data-os-filter]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderReleases();
+        });
+      });
+
+      async function loadReleases() {
+        try {
+          const res = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          releaseState.releases = await res.json();
+          releaseState.status = 'ready';
+        } catch (_) {
+          releaseState.status = 'error';
+        }
+        renderReleases();
+      }
+
+      applyTheme(currentTheme, false);
+      applyLanguage(currentLang, false);
       loadReleases();
     </script>
   </body>
