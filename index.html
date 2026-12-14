@@ -656,11 +656,17 @@
         if (name.endsWith('.AppImage')) {
           return { os: 'linux', label: 'Linux (AppImage)', sub: 'Auto-update enabled', order: 2 };
         }
+        if (name.includes('linux') && name.endsWith('-Setup.tar.gz')) {
+          return { os: 'linux', label: 'Linux (.tar.gz)', sub: 'Electrobun Setup', order: 2 };
+        }
         if (name.endsWith('.dmg')) {
           return { os: 'mac', label: 'macOS (.dmg)', sub: 'Apple Silicon / Universal', order: 3 };
         }
         if (name.endsWith('.exe')) {
           return { os: 'windows', label: 'Windows (.exe)', sub: 'NSIS Installer', order: 4 };
+        }
+        if (name.includes('win') && name.includes('Setup') && name.endsWith('.zip')) {
+          return { os: 'windows', label: 'Windows (.zip)', sub: 'Electrobun Setup', order: 4 };
         }
         return null;
       }
@@ -670,12 +676,12 @@
         return (bytes / (1024 * 1024)).toFixed(0) + ' MB';
       }
 
-      function extractVersion(assets, fallbackTag) {
+      function extractVersion(assets, fallbackLabel) {
         for (const a of assets) {
           const m = a.name.match(/(\d+\.\d+\.\d+(?:-(?:canary|daily)\.[A-Za-z0-9]+)?)/);
           if (m) return 'v' + m[1];
         }
-        return fallbackTag;
+        return fallbackLabel;
       }
 
       async function loadReleases() {
@@ -699,14 +705,24 @@
               continue;
             }
 
-            verEl.textContent = extractVersion(rel.assets, tag);
-            const updatedAt = new Date(rel.published_at || rel.created_at);
+            const assetTimes = rel.assets.map((a) =>
+              Date.parse(a.updated_at || rel.published_at || rel.created_at)
+            );
+            const newestTime = Math.max(...assetTimes);
+            const freshAssets = rel.assets.filter(
+              (a) =>
+                newestTime - Date.parse(a.updated_at || rel.published_at || rel.created_at) <
+                12 * 60 * 60 * 1000
+            );
+
+            verEl.textContent = extractVersion(freshAssets, 'Latest build');
+            const updatedAt = new Date(newestTime);
             dateEl.textContent = updatedAt.toLocaleDateString(undefined, {
               month: 'short',
               day: 'numeric',
             });
 
-            const items = rel.assets
+            const items = freshAssets
               .map((a) => {
                 const info = classifyAsset(a.name);
                 return info ? { asset: a, info } : null;
